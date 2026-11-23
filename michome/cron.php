@@ -59,6 +59,7 @@ if($interval == 1){ //Это для минутного крона
 			
 			if(($today >= $ST && $today < $ET) && ($CSE+$CSEinterval < $today) && ($enable != "0")){ //Если текущее время больше стартового и меньше конечного
 				//Сюда вызов scene_worker`a
+				//php-cli надо
 				shell_exec('php '.__DIR__.'/api/scenes_worker.php '.$ID.' 1 > /dev/null 2>&1 &');
 				echo "Start worker ON <br />";
 			}

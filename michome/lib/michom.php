@@ -15,7 +15,7 @@ require_once("_rooms.php");
 require_once("moduleSystem.php");
 require_once(__DIR__."/../VK/func.php");
 require_once(__DIR__."/../TG/func.php");
-require_once(__DIR__."/../../site/BotSet.php");
+//require_once(__DIR__."/../../site/BotSet.php");
 class MichomeAPI
 {
     // объявление свойства
@@ -280,7 +280,7 @@ class MichomeAPI
     
 	//Отпраляет уведомление пользователям с указанной группой (несколькими группами через ,)
     public function SendNotification($text, $group){
-       global $token;
+       $token = $this->GetSettingORCreate("VKtoken", "", "Токен для работы VK бота")->Value;
 	   $gr = "";
 	   if(is_numeric($group)){ //Если id
 		   $gr = " AND `ID` = '".$group."'";
@@ -301,7 +301,7 @@ class MichomeAPI
     }
 	//Отпраляет уведомление с картинкой пользователям с указанной группой (несколькими группами через ,)
     public function SendImageNotification($text, $group, $file){
-       global $token;
+       $token = $this->GetSettingORCreate("VKtoken", "", "Токен для работы VK бота")->Value;
 	   $gr = "";
 	   if(is_numeric($group)){ //Если id
 		   $gr = " AND `ID` = '".$group."'";
