@@ -162,6 +162,10 @@ if(isset($_GET['device'])){
 							</div>
 							<br />
 							<div>
+								<p><a href='journal.php?device=<? echo $device; ?>'>Журнал событий</a></p>
+							</div>
+							<br />
+							<div>
 								<p><span style='color: aliceblue;'>Датчик вскрытия корпуса: </span><span id='tamperState' style="color: indianred; font-weight: bold;">Нет данных</span></p>
 							</div>
 							<br />

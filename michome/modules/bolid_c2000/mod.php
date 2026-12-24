@@ -100,6 +100,12 @@ $BolidModuleModule->BaseClass->InitialFunction = function($modClass) {
 		return "";
     }, 3);
 	
+	$this->ConstantON("Bolid", "shlogurl", "^shlogurl_1; - Возвращает ссылку журнала событий на приборе {1}", function($expl) use($modClass): string 
+    {
+		$deviceID = intval($expl[0]);	
+		return "/michome/modules/bolid-c2000/journal.php?device=$deviceID";
+    }, 1);
+	
 	$this->ConstantON("Bolid", "bld", "^bld; - Возвращает адрес прибора на линии (Только для триггера в условии)", function($expl) use($modClass): string {}, 1000);
 	$this->ConstantON("Bolid", "blz", "^blz; - Возвращает ШС сработки триггера (Только для триггера в условии)", function($expl) use($modClass): string {}, 1000);
 	$this->ConstantON("Bolid", "bls", "^bls; - Возвращает код статус триггера (Только для триггера в условии)", function($expl) use($modClass): string {}, 1000);
@@ -111,6 +117,24 @@ $BolidModuleModule->BaseClass->InitialFunction = function($modClass) {
 $BolidModuleModule->BaseClass->POSTFunction = function($arrayData) {
     
 };
+
+function codeBolidParse($code){
+	switch ($code) {
+		case 0x03: return "Тревога (нарушение ШС)";
+		case 0x04: return "Нарушение технолог. ШС";
+		case 0x11: return "Неудачное взятие";
+		case 0x18: return "Взят под охрану";
+		case 0x19: return "Ошибка взятия (ШС нарушен)";
+		case 0x6D: return "Снят с охраны";
+		case 0x17: return "Задержка взятия на охрану";
+		case 0xC7: return "Вскрытие корпуса прибора (тампер)";
+		case 0x22: return "Восстановление корпуса (тампер)";
+		case 0x2C: return "Обрыв ШС";
+		case 0x2D: return "Короткое замыкание ШС";
+		case 0x83: return "Задержка на вход / выход";
+		default:   return "Другой код состояния/события";
+	}
+}
 
 $MODs["BolidC2000"] = $BolidModuleModule;
 ?>

@@ -60,13 +60,17 @@ function GeneratePar($typeData)
 		return 'мм';
 	elseif(IsStr($typeData, "visot") || IsStr($typeData, "alt"))
 		return 'М';
+	elseif(IsStr($typeData, "voltage") || IsStr($typeData, "volt"))
+		return 'V';
+	elseif(IsStr($typeData, "amper"))
+		return 'A';
 	return '';
 }
 
-$mode = isset($_GET['mode']) ? $_GET['mode'] : "webp";
+$mode = $_GET['mode'] ?? "webp";
 
 //Модуль для сбора информации
-$ipd = (isset($_GET['ip'])) ? $_GET['ip'] : 'localhost';
+$ipd = $_GET['ip'] ?? 'localhost';
 $ipd = str_replace("-", '_', $ipd);
 $ipd = str_replace("--", '_', $ipd);
     
@@ -74,18 +78,18 @@ if(isset($_GET['period'])){ //Если указано количество ст�
     $period = intval($_GET['period']); //Количество строк для выборки				  
     if(isset($_GET['start'])){ //Точка начала выборки, иначе выборка с конца
 		$start = intval($_GET['start']);
-		$dataBD = $API->GetDataRange($ipd, $start, $start + $period, false)->SortByID();
+		$dataBD = $API->GetDataRange($ipd, $start, $start + $period, false)->SortByDate();
 	}
 	else{
-		$dataBD = $API->GetFromEndData($ipd, $period)->SortByID();
+		$dataBD = $API->GetFromEndData($ipd, $period)->SortByDate();
 	}
 }
 else{
-    $dataBD = $API->GetFromEndData($ipd, 144); //Иначе выбираем 144 строки с конца
+    $dataBD = $API->GetFromEndData($ipd, 144)->SortByDate(); //Иначе выбираем 144 строки с конца
 }
 
 $par = (isset($_GET['par']) && $_GET['par'] != "auto") ? $_GET['par'] : GeneratePar($_GET['type']); //Единица измерения параметров
-$data = $dataBD->SelectFloat($_GET['type']); //Получаем данные по типу в виде float
+$data = $dataBD->SelectFloat($_GET['type'], true); //Получаем данные по типу в виде float
 
 //Определяем, целочисленные ли значения у нас
 $isNoneFloat = true;

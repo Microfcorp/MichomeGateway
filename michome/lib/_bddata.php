@@ -259,6 +259,19 @@ class BDData
 			return null;
 		}
     }
+	
+	public function SelectData(){
+		$tmpR = array();
+		$arr = explode(";", $this->Data);
+		foreach($arr as $tmp){
+			$splitParams = explode("=", $tmp);
+			if(count($splitParams) < 2) continue;
+			$na = $splitParams[0];
+			$va = $splitParams[1];
+			$tmpR[$na] = $va;
+		}
+		return $tmpR;
+	}
     
     public function Update($key, $data){
         $results = mysqli_query($this->$link, "UPDATE `michom` SET `".$key."`='$data' WHERE `id`=".$this->ID."");
@@ -291,6 +304,24 @@ class BDDataCollection
 		});
 		return $this;
 	}
+	public function SortByIDReverse(){
+		usort($this->BDData, function($a, $b) {
+			return $b->ID - $a->ID;
+		});
+		return $this;
+	}
+	public function SortByDate(){
+		usort($this->BDData, function($a, $b) {
+			return strtotime($a->Date) - strtotime($b->Date);
+		});
+		return $this;
+	}
+	public function SortByDateReverse(){
+		usort($this->BDData, function($a, $b) {
+			return strtotime($b->Date) - strtotime($a->Date);
+		});
+		return $this;
+	}
 	public function Select($skey){
 		$tmp = $this->BDDatas();
 		array_walk($tmp, function (&$value, $key) use($skey) {
@@ -298,20 +329,29 @@ class BDDataCollection
 		});
 		return $tmp;
 	}
-	public function SelectFloat($skey){
+	public function SelectFloat($skey, $ignoreNull = false) {
 		$tmp = $this->BDDatas();
-		array_walk($tmp, function (&$value, $key) use($skey) {
+		$result = [];
+		foreach ($tmp as $key => $value) {
 			$v1 = $value->GetFromName($skey);
-			$value = floatval($v1);
-		});
-		return $tmp;
+			if ($ignoreNull && ($v1 === null || $v1 === '')) {
+				continue;
+			}
+			$result[] = floatval($v1);
+		}
+		return $result;
 	}
-	public function SelectInt($skey){
+	public function SelectInt($skey, $ignoreNull = false) {
 		$tmp = $this->BDDatas();
-		array_walk($tmp, function (&$value, $key) use($skey) {
-			$value = intval($value->GetFromName($skey));
-		});
-		return $tmp;
+		$result = [];
+		foreach ($tmp as $key => $value) {
+			$v1 = $value->GetFromName($skey);
+			if ($ignoreNull && ($v1 === null || $v1 === '')) {
+				continue;
+			}
+			$result[] = intval($v1);
+		}
+		return $result;
 	}
 	public function SelectUnixTime(){
 		$tmp = $this->BDDatas();
