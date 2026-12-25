@@ -130,7 +130,7 @@ CREATE TABLE `michom` (
   `humm` float NOT NULL DEFAULT 0,
   `dawlen` float NOT NULL DEFAULT 0,
   `visota` float NOT NULL DEFAULT 0,
-  `date` datetime NOT NULL,
+  `date` datetime NOT NULL DEFAULT curtime(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `id` (`id`),
   KEY `id_2` (`id`),

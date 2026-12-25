@@ -12,6 +12,7 @@ require_once("_module.php");
 require_once("_bddata.php");
 require_once("_webpages.php");
 require_once("_rooms.php");
+require_once("mqtt.php");
 require_once("moduleSystem.php");
 require_once(__DIR__."/../VK/func.php");
 require_once(__DIR__."/../TG/func.php");
@@ -63,11 +64,15 @@ class MichomeAPI
 	   $this->ConstantON("Данные из БД", "rmmax", "^rmmax_192.168.1.11_Temp_5h; - Возвращает максимальное значение за диаппазон", function($expl): string 
 	   {
 		   $rd = $this->GetFromEndData(str_ireplace("-", "_", $expl[0]), $expl[2])->SelectFloat($expl[1]);
+		   if(count($rd) < 1)
+			   return 0;
 		   return max($rd);
 	   }, 3);
 	   $this->ConstantON("Данные из БД", "rmmin", "^rmmin_192.168.1.11_Temp_5h; - Возвращает минимальное значение за диаппазон", function($expl): string 
 	   {
 		   $rd = $this->GetFromEndData(str_ireplace("-", "_", $expl[0]), $expl[2])->SelectFloat($expl[1]);
+		   if(count($rd) < 1)
+			   return 0;
 		   return min($rd);
 	   }, 3);
 	   $this->ConstantON("Данные из БД", "rmup", "^rmup_192.168.1.11_Temp; - Запрашивает данные данные с модуля", function($expl): string 
@@ -586,7 +591,10 @@ class MichomeAPI
                 return str_ireplace("_","-", $t);
             };
             $rd = array_map($func, $rd);
-            $rd = round(array_sum($rd) / count($rd), 2);
+			if(count($rd) < 1)
+				$rd = 0;
+			else
+				$rd = round(array_sum($rd) / count($rd), 2);
             $str = str_ireplace("^rmavg_".$expl.";", $rd, $str);      
         }
 		//Амлитуда данных за 5 измерений (минут, часов, секунд, дней с приставкой)

@@ -75,6 +75,13 @@ if($interval == 1){ //Это для минутного крона
 	}
 }
 
+if($interval == 1){ //Для 1ти минутного выполнения для модулей
+	foreach($MODs as $tmp){
+		$vod = $tmp->BaseClass->CronFunction;
+		if($vod != NULL)
+			$vod->call($API, $tmp);
+	}
+}
 if($interval == 5){ //Для 5ти минутного выполнения для модулей
 	foreach($MODs as $tmp){
 		$vod = $tmp->BaseClass->CronFunction5min;
